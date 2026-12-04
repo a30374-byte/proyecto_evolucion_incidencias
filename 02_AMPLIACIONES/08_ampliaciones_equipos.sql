@@ -17,7 +17,7 @@ CREATE TABLE REVISIONES_PROGRAMADAS (
     Fecha_Prevista DATE NOT NULL,
     Estado VARCHAR(15) NOT NULL,
     Fecha_Real DATE,
-    ID_Tecnico NUMBER(8) CONSTRAINT FK_ID_Tecnico_Revisor REFERENCCES USUARIOS(ID_Usuario),
+    ID_Tecnico NUMBER(8) CONSTRAINT FK_ID_Tecnico_Revisor REFERENCES USUARIOS(ID_Usuario),
     ID_Incidencia NUMBER(8) CONSTRAINT FK_ID_Incidencia_Revision REFERENCES INCIDENCIAS(ID_Incidencia),
     CONSTRAINT CK_Estado_Revision CHECK(Estado = 'Pendiente' OR Estado = 'Realizada' OR Estado = 'Cancelada' OR Estado = 'Aplazada')
 );

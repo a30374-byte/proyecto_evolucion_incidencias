@@ -13,7 +13,7 @@ CREATE TABLE COMPONENTES (
     descripcion VARCHAR(100) NOT NULL,
     Precio_Referencia NUMBER(9) NOT NULL,
     ID_Categoria NUMBER(8) CONSTRAINT FK_ID_Categoria_Componente REFERENCES CATEGORIAS(ID_Categoria) NOT NULL,
-    ID_Proovedor NUMBER(8) CONSTRAINT FK_ID_Proovedor_Componente REFERENCES PROOVEDORES(ID_Proovedor) NOT NULL
+    ID_Proovedor NUMBER(8) CONSTRAINT FK_ID_Proovedor_Componente REFERENCES PROOVEDORES_MANTENIMIENTO(ID_Proovedor) NOT NULL
 );
 
 -- Ahora crearemos la tabla de relacion entre componente y almacenes
@@ -34,3 +34,6 @@ CREATE TABLE MOVIMIENTO_COMPONENTES (
     Cantidad NUMBER(9) NOT NULL,
     CONSTRAINT CK_Tipo_Movimiento CHECK(Tipo_Movimiento = 'Entrada' OR Tipo_Movimiento = 'Salida' OR Tipo_Movimiento = 'Ajuste')
 );
+
+
+
